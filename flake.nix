@@ -56,6 +56,9 @@
       inputs.nixpkgs.follows = "nixpkgs-x86";
     };
     catppuccin.url = "github:catppuccin/nix";
+    # Later revs evaluate their own nixpkgs, which dropped x86_64-darwin, and
+    # their whiskers needs a newer rustc than 26.05's. Last rev that evaluates.
+    catppuccin-x86.url = "github:catppuccin/nix/96799f24cf1366fe88e1293c3d27521a8f2129cf";
 
     lanzaboote = {
       url = "github:nix-community/lanzaboote/v1.2.0";
@@ -98,7 +101,6 @@
         home-manager.users.maelito.imports = [
           sops-nix.homeManagerModules.sops
           ./modules
-          catppuccin.homeModules.catppuccin
           inputs.nvim-config.homeManagerModules.nvim-config
           inputs.emacs-config.homeManagerModules.emacs-config
         ];
@@ -114,6 +116,7 @@
           nix-darwin ? inputs.nix-darwin,
           scwx ? inputs.scwx,
           cairn ? inputs.cairn,
+          catppuccin ? inputs.catppuccin,
         }:
         nix-darwin.lib.darwinSystem {
           inherit system;
@@ -129,6 +132,7 @@
                 imports = [
                   inputs.scwx.homeManagerModules.scwx
                   inputs.cairn.homeManagerModules.default
+                  catppuccin.homeModules.catppuccin
                 ];
                 # The module's default package evaluates the scwx flake's own
                 # nixpkgs, which has dropped x86_64-darwin; each host must pin
@@ -150,6 +154,7 @@
             hostModule
             home-manager.nixosModules.home-manager
             homeManagerConfig
+            { home-manager.users.maelito.imports = [ catppuccin.homeModules.catppuccin ]; }
           ];
         };
     in
@@ -170,6 +175,7 @@
           nix-darwin = inputs.nix-darwin-x86;
           scwx = inputs.scwx-x86;
           cairn = inputs.cairn-x86;
+          catppuccin = inputs.catppuccin-x86;
         };
       };
 
