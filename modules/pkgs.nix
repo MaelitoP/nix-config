@@ -25,6 +25,7 @@ let
     lnav
     granted
     google-cloud-sdk
+    kind
   ];
 
   development =
