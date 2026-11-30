@@ -48,7 +48,7 @@ Flake inputs that are my own projects (`nvim-config`, `emacs-config`, `scwx`, `c
 
 | Area | Modules |
 |---|---|
-| Shell | `zsh` (oh-my-zsh, XDG paths, aliases, tmux autostart), `starship`, `fzf`, `direnv`, `bat`, `fastfetch` |
+| Shell | `zsh` (oh-my-zsh, XDG paths, aliases, tmux autostart, Homebrew completions on macOS), `starship`, `fzf`, `direnv`, `bat`, `fastfetch` |
 | Terminal & editors | `ghostty`, `tmux` (catppuccin, resurrect/continuum, launchd-owned server), `emacs` (daemon via launchd), Neovim from the `nvim-config` flake |
 | Toolchains | `pkgs.nix` aggregates `rust`, `go`, `ocaml`, `php`, `python`, `haskell`, `java`, `lsp`; `mise.nix` writes the global mise config |
 | Identity & access | `git` (signed commits, https→ssh rewrite), `gpg`, `ssh` (keys from sops, keychain agent), `github`, `nix` (GitHub access token), `npm`, `scw` (Scaleway CLI config) |

@@ -68,6 +68,10 @@ in
         "git"
         "fzf"
       ];
+      # Must precede oh-my-zsh's compinit, so it cannot live in initContent.
+      extraConfig = lib.optionalString isDarwin ''
+        fpath+=(/opt/homebrew/share/zsh/site-functions)
+      '';
     };
 
     history = {
