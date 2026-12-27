@@ -24,7 +24,7 @@ let
     }
     passphrase_file="$GNUPGHOME/passphrase.txt"
     [ -r "$passphrase_file" ] || exit 0
-    gpg-connect-agent /bye
+    gpg-connect-agent reloadagent /bye
     gpg --batch --with-colons --with-keygrip --list-secret-keys ${keyId} \
       | awk -F: '$1 == "grp" { print $10 }' \
       | while read -r keygrip; do
