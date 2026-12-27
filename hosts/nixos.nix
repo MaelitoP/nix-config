@@ -50,6 +50,7 @@
   home-manager.users.maelito.xdg.userDirs = {
     enable = true;
     createDirectories = true;
+    setSessionVariables = true;
   };
 
   programs._1password.enable = true;
