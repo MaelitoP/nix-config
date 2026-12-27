@@ -47,6 +47,11 @@
   # mise and rustup download generic Linux binaries, which need a loader at the FHS path.
   programs.nix-ld.enable = true;
 
+  home-manager.users.maelito.xdg.userDirs = {
+    enable = true;
+    createDirectories = true;
+  };
+
   programs._1password.enable = true;
   programs._1password-gui = {
     enable = true;
