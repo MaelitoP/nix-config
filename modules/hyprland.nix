@@ -128,6 +128,13 @@ in
     };
   };
 
+  services.udiskie = {
+    enable = true;
+    automount = true;
+    notify = true;
+    tray = "auto";
+  };
+
   services.mako = {
     enable = true;
     settings = {

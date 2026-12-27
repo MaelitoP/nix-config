@@ -44,6 +44,9 @@
 
   virtualisation.docker.enable = true;
 
+  # Removable drives: udiskie (modules/hyprland.nix) mounts them through this daemon without sudo.
+  services.udisks2.enable = true;
+
   # mise and rustup download generic Linux binaries, which need a loader at the FHS path.
   programs.nix-ld.enable = true;
 
